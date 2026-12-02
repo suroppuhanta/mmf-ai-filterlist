@@ -1,0 +1,6 @@
+! MMF AI creator userlist
+! One username per line, copied from the profile URL (/users/NAME or /profile/NAME).
+! Lines starting with ! are comments. Blank lines are ignored. Case does not matter.
+exampleuser1
+zap-games
+hartoliaminiatures

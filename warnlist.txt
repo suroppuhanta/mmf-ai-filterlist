@@ -1,0 +1,5 @@
+! MMF AI creator warnlist
+! One username per line, copied from the profile URL (/users/NAME or /profile/NAME).
+! Lines starting with ! are comments. Blank lines are ignored. Case does not matter.
+exampleuser2
+rnestudio
