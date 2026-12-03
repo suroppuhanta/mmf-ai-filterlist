@@ -6,5 +6,7 @@
   "warnlist": [
     "mmf:davalegames"
   ],
-  "traitorlist": []
+  "traitorlist": [
+    "mmf:rnestudio"
+  ]
 }
