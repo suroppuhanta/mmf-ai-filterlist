@@ -5,8 +5,8 @@ on:
       action:
         description: What to do
         type: choice
-        options: [userlist, warnlist, remove]
-        default: userlist
+        options: [sloplist, warnlist, traitorlist, remove]
+        default: sloplist
       profiles:
         description: Profile URLs, separated by spaces
         required: true

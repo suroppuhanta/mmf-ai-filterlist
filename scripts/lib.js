@@ -8,7 +8,7 @@ const SITES = {
   cults: ["cults3d.com"],
   ks: ["kickstarter.com"]
 };
-const LEVELS = ["userlist", "warnlist"];
+const LEVELS = ["sloplist", "warnlist", "traitorlist"];
 const HANDLE_RE = /^[A-Za-z0-9._-]{1,100}$/;
 
 const key = a => a.site + ":" + a.handle.toLowerCase();
@@ -32,7 +32,7 @@ function validate(items) {
   const seen = new Map();
   for (const { file, rec } of items) {
     if (rec.id !== file.replace(/\.json$/, "")) errors.push(`${file}: "id" must match the file name`);
-    if (!LEVELS.includes(rec.level)) errors.push(`${file}: "level" must be userlist or warnlist`);
+    if (!LEVELS.includes(rec.level)) errors.push(`${file}: "level" must be one of ${LEVELS.join(", ")}`);
     if (!Array.isArray(rec.accounts) || !rec.accounts.length) {
       errors.push(`${file}: needs at least one account`);
       continue;
@@ -54,10 +54,10 @@ function build() {
   const items = readAll();
   const errors = validate(items);
   if (errors.length) throw new Error(errors.join("\n"));
-  const out = { version: 1, userlist: [], warnlist: [] };
+  const out = { version: 1 };
+  for (const l of LEVELS) out[l] = [];
   for (const { rec } of items) for (const a of rec.accounts) out[rec.level].push(key(a));
-  out.userlist = [...new Set(out.userlist)].sort();
-  out.warnlist = [...new Set(out.warnlist)].sort();
+  for (const l of LEVELS) out[l] = [...new Set(out[l])].sort();
   fs.writeFileSync(path.join(ROOT, "lists.json"), JSON.stringify(out, null, 2) + "\n");
   return out;
 }

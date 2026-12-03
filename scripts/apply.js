@@ -1,6 +1,6 @@
 // Adds, updates or removes a creator record, then rebuilds lists.json.
 // Called by the "Add or remove a creator" workflow, which passes ACTION
-// (userlist | warnlist | remove), PROFILES and EVIDENCE as environment variables.
+// (sloplist | warnlist | traitorlist | remove), PROFILES and EVIDENCE as environment variables.
 // The text is only parsed for URLs; it is never executed or passed to a shell.
 const fs = require("fs");
 const path = require("path");
@@ -11,8 +11,8 @@ const urls = text =>
 
 function main() {
   const action = process.env.ACTION;
-  if (!["userlist", "warnlist", "remove"].includes(action)) {
-    throw new Error("ACTION must be userlist, warnlist or remove.");
+  if (!["sloplist", "warnlist", "traitorlist", "remove"].includes(action)) {
+    throw new Error("ACTION must be sloplist, warnlist, traitorlist or remove.");
   }
 
   const accounts = [];

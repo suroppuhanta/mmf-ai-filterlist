@@ -1,5 +1,6 @@
 {
   "version": 1,
-  "userlist": [],
-  "warnlist": []
+  "sloplist": [],
+  "warnlist": [],
+  "traitorlist": []
 }
