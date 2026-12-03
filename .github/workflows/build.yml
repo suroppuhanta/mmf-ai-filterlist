@@ -5,6 +5,7 @@ on:
     paths: ["creators/**"]
   pull_request:
     paths: ["creators/**"]
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
@@ -21,7 +22,7 @@ jobs:
       - name: Validate records and build lists.json
         run: node scripts/build.js
       - name: Commit lists.json
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
