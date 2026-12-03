@@ -3,6 +3,8 @@
   "sloplist": [
     "mmf:dimimini"
   ],
-  "warnlist": [],
+  "warnlist": [
+    "mmf:davalegames"
+  ],
   "traitorlist": []
 }
