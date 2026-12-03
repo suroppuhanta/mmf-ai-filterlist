@@ -1,8 +1,8 @@
-# AI creator lists
+# Community Curated AI creator lists
 
 Data for the MMF AI Creator Filter browser extension.
 
-- `creators/` has one JSON file per creator. This is the source of truth.
+- `creators/` has one JSON file per creator. This contains the flagged accounts.
 - `lists.json` is generated from those files. The extension downloads only this file. Do not edit it by hand.
 
 ## Add, update or remove a creator
