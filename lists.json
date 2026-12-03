@@ -1,6 +1,10 @@
 {
   "version": 1,
-  "sloplist": [],
-  "warnlist": [],
+  "sloplist": [
+    "mmf:dimimini"
+  ],
+  "warnlist": [
+    "mmf:davalegames"
+  ],
   "traitorlist": []
 }
