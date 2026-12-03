@@ -1,7 +1,8 @@
 {
   "version": 1,
   "sloplist": [
-    "mmf:dimimini"
+    "mmf:dimimini",
+    "mmf:malevolent-minis"
   ],
   "warnlist": [
     "mmf:davalegames"
