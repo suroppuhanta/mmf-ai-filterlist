@@ -1,6 +1,8 @@
 {
   "version": 1,
-  "sloplist": [],
+  "sloplist": [
+    "mmf:dimimini"
+  ],
   "warnlist": [],
   "traitorlist": []
 }
